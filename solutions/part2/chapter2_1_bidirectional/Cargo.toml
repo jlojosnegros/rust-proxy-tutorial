@@ -1,0 +1,8 @@
+[package]
+name = "tcp_bidirectional_solution"
+version = "0.1.0"
+edition = "2021"
+description = "Solution: Bidirectional TCP forwarding"
+
+[dependencies]
+tokio = { version = "1", features = ["full"] }

@@ -1,0 +1,8 @@
+[package]
+name = "echo_server_config_solution"
+version = "0.1.0"
+edition = "2021"
+description = "Solution: Echo server with shared configuration using RwLock"
+
+[dependencies]
+tokio = { version = "1", features = ["full"] }

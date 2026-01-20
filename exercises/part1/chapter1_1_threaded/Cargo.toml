@@ -1,0 +1,7 @@
+[package]
+name = "echo_server_threaded"
+version = "0.1.0"
+edition = "2021"
+description = "Exercise: Multi-connection TCP echo server with threads"
+
+[dependencies]

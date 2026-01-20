@@ -1,0 +1,7 @@
+[package]
+name = "echo_server_threaded_solution"
+version = "0.1.0"
+edition = "2021"
+description = "Solution: Multi-connection TCP echo server with threads"
+
+[dependencies]

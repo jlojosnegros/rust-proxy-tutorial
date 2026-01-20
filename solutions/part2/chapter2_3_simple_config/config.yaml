@@ -1,0 +1,8 @@
+# Example configuration file
+listen:
+  address: "127.0.0.1"
+  port: 8080
+
+upstream:
+  address: "127.0.0.1"
+  port: 9090

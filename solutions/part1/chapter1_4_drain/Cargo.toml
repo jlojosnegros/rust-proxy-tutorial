@@ -1,0 +1,9 @@
+[package]
+name = "echo_server_drain_solution"
+version = "0.1.0"
+edition = "2021"
+description = "Solution: Echo server with graceful connection draining"
+
+[dependencies]
+tokio = { version = "1", features = ["full"] }
+tokio-util = "0.7"

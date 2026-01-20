@@ -1,0 +1,8 @@
+[package]
+name = "echo_server_signals_solution"
+version = "0.1.0"
+edition = "2021"
+description = "Solution: Echo server with signal handling"
+
+[dependencies]
+tokio = { version = "1", features = ["full"] }

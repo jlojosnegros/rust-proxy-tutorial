@@ -1,0 +1,8 @@
+[package]
+name = "tcp_forward"
+version = "0.1.0"
+edition = "2021"
+description = "Exercise: Simple TCP forwarder (one direction)"
+
+[dependencies]
+tokio = { version = "1", features = ["full"] }

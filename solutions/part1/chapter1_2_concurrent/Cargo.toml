@@ -1,0 +1,8 @@
+[package]
+name = "echo_server_concurrent_solution"
+version = "0.1.0"
+edition = "2021"
+description = "Solution: Concurrent async echo server with tokio::spawn"
+
+[dependencies]
+tokio = { version = "1", features = ["full"] }

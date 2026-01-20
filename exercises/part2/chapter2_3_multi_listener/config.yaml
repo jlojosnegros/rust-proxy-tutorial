@@ -1,0 +1,17 @@
+# Multiple listener configuration
+listeners:
+  - name: web
+    listen:
+      address: "127.0.0.1"
+      port: 8080
+    upstream:
+      address: "127.0.0.1"
+      port: 9080
+
+  - name: api
+    listen:
+      address: "127.0.0.1"
+      port: 8081
+    upstream:
+      address: "127.0.0.1"
+      port: 9081

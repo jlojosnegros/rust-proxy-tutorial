@@ -1,0 +1,10 @@
+[package]
+name = "proxy_multi_listener_solution"
+version = "0.1.0"
+edition = "2021"
+description = "Solution: Proxy with multiple listeners"
+
+[dependencies]
+tokio = { version = "1", features = ["full"] }
+serde = { version = "1", features = ["derive"] }
+serde_yaml = "0.9"

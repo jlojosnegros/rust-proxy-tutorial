@@ -1,0 +1,11 @@
+[package]
+name = "proxy_tls_client_solution"
+version = "0.1.0"
+edition = "2021"
+description = "Solution: Proxy with TLS client connection"
+
+[dependencies]
+tokio = { version = "1", features = ["full"] }
+tokio-rustls = "0.25"
+rustls = "0.22"
+webpki-roots = "0.26"

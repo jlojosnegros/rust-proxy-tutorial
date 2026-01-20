@@ -1,0 +1,8 @@
+[package]
+name = "tcp_bidirectional"
+version = "0.1.0"
+edition = "2021"
+description = "Exercise: Bidirectional TCP forwarding"
+
+[dependencies]
+tokio = { version = "1", features = ["full"] }

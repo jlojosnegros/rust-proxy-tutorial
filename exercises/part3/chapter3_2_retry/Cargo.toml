@@ -1,0 +1,10 @@
+[package]
+name = "proxy_retry"
+version = "0.1.0"
+edition = "2021"
+description = "Exercise: Proxy with retry and exponential backoff"
+
+[dependencies]
+tokio = { version = "1", features = ["full"] }
+thiserror = "1"
+rand = "0.8"

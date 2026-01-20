@@ -1,0 +1,12 @@
+[package]
+name = "proxy_metrics"
+version = "0.1.0"
+edition = "2021"
+description = "Exercise: Proxy with Prometheus metrics"
+
+[dependencies]
+tokio = { version = "1", features = ["full"] }
+prometheus = "0.13"
+hyper = { version = "1", features = ["server", "http1"] }
+hyper-util = { version = "0.1", features = ["tokio"] }
+http-body-util = "0.1"

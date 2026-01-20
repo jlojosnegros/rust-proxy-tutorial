@@ -1,0 +1,8 @@
+[package]
+name = "echo_server_counter_solution"
+version = "0.1.0"
+edition = "2021"
+description = "Solution: Echo server with connection counter using atomics"
+
+[dependencies]
+tokio = { version = "1", features = ["full"] }

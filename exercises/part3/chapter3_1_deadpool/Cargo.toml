@@ -1,0 +1,10 @@
+[package]
+name = "proxy_deadpool"
+version = "0.1.0"
+edition = "2021"
+description = "Exercise: Connection pool with deadpool crate"
+
+[dependencies]
+tokio = { version = "1", features = ["full"] }
+deadpool = "0.10"
+async-trait = "0.1"

@@ -1,0 +1,8 @@
+[package]
+name = "proxy_copy_bidirectional_solution"
+version = "0.1.0"
+edition = "2021"
+description = "Solution: Clean proxy with copy_bidirectional"
+
+[dependencies]
+tokio = { version = "1", features = ["full"] }

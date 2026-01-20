@@ -1,0 +1,82 @@
+// Chapter 3.2 Exercise 2: Retry with Exponential Backoff
+//
+// Requirements:
+// 1. Retry up to 3 times on connect failure
+// 2. Exponential backoff: 100ms, 200ms, 400ms
+// 3. Add jitter to prevent thundering herd
+// 4. Don't retry on timeout (permanent failure)
+
+use rand::Rng;
+use std::time::Duration;
+use thiserror::Error;
+use tokio::io::copy_bidirectional;
+use tokio::net::{TcpListener, TcpStream};
+use tokio::time::{sleep, timeout};
+
+const CONNECT_TIMEOUT: Duration = Duration::from_secs(5);
+const BASE_RETRY_DELAY: Duration = Duration::from_millis(100);
+const MAX_RETRIES: u32 = 3;
+
+#[derive(Error, Debug)]
+pub enum ProxyError {
+    #[error("connect failed after {attempts} attempts: {source}")]
+    ConnectFailed {
+        attempts: u32,
+        #[source]
+        source: std::io::Error,
+    },
+
+    #[error("connect timeout")]
+    ConnectTimeout,
+
+    #[error("proxy error: {0}")]
+    ProxyFailed(#[source] std::io::Error),
+}
+
+async fn connect_with_retry(addr: &str) -> Result<TcpStream, ProxyError> {
+    let mut last_error = None;
+
+    for attempt in 0..MAX_RETRIES {
+        // EXERCISE: Add delay with exponential backoff on retry
+        // delay = BASE_RETRY_DELAY * 2^(attempt-1) + random_jitter
+
+        // EXERCISE: Try to connect with timeout
+        // If connect fails, save error and continue loop
+        // If timeout, return immediately (don't retry)
+
+        match TcpStream::connect(addr).await {
+            Ok(stream) => return Ok(stream),
+            Err(e) => last_error = Some(e),
+        }
+    }
+
+    Err(ProxyError::ConnectFailed {
+        attempts: MAX_RETRIES,
+        source: last_error.unwrap(),
+    })
+}
+
+#[tokio::main]
+async fn main() -> std::io::Result<()> {
+    let listener = TcpListener::bind("127.0.0.1:8080").await?;
+    println!("Proxy with retry listening on 127.0.0.1:8080");
+
+    loop {
+        let (client, addr) = listener.accept().await?;
+
+        tokio::spawn(async move {
+            match handle_connection(client).await {
+                Ok((up, down)) => println!("[{}] {} up, {} down", addr, up, down),
+                Err(e) => eprintln!("[{}] Error: {}", addr, e),
+            }
+        });
+    }
+}
+
+async fn handle_connection(mut client: TcpStream) -> Result<(u64, u64), ProxyError> {
+    let mut upstream = connect_with_retry("127.0.0.1:9090").await?;
+
+    copy_bidirectional(&mut client, &mut upstream)
+        .await
+        .map_err(ProxyError::ProxyFailed)
+}

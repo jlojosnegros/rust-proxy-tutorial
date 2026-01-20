@@ -1,0 +1,10 @@
+[package]
+name = "proxy_simple_config"
+version = "0.1.0"
+edition = "2021"
+description = "Exercise: Proxy with YAML configuration file"
+
+[dependencies]
+tokio = { version = "1", features = ["full"] }
+serde = { version = "1", features = ["derive"] }
+serde_yaml = "0.9"

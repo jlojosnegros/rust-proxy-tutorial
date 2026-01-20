@@ -1,0 +1,8 @@
+[package]
+name = "proxy_timeout_solution"
+version = "0.1.0"
+edition = "2021"
+description = "Solution: Proxy with connection and idle timeouts"
+
+[dependencies]
+tokio = { version = "1", features = ["full"] }

@@ -1,0 +1,9 @@
+[package]
+name = "proxy_timeouts"
+version = "0.1.0"
+edition = "2021"
+description = "Exercise: Proxy with comprehensive timeouts"
+
+[dependencies]
+tokio = { version = "1", features = ["full"] }
+thiserror = "1"

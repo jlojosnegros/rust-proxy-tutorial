@@ -1,0 +1,7 @@
+[package]
+name = "echo_server_single_solution"
+version = "0.1.0"
+edition = "2021"
+description = "Solution: Single-connection TCP echo server"
+
+[dependencies]
